@@ -152,6 +152,6 @@ class SaltSecurityGuardrail(CustomGuardrail):
                 "salt_security: allowing request, endpoint returned %s", exc.response.status_code
             )
             return _CheckFailed(f"http_{exc.response.status_code}")
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001  # the guardrail fails open on any error
             verbose_proxy_logger.warning("salt_security: allowing request, check failed with %s", type(exc).__name__)
             return _CheckFailed(type(exc).__name__)
