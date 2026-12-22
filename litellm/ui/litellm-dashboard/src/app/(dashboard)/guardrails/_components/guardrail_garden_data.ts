@@ -749,6 +749,17 @@ export const PARTNER_GUARDRAIL_CARDS: GuardrailCardInfo[] = [
     tags: ["Security", "Prompt Injection", "Data Protection", "Policy"],
     providerKey: "CrowdstrikeAidr",
   },
+  {
+    id: "salt_security",
+    name: "Salt Security",
+    description:
+      "Salt Security AI guardrail. Scans prompts and responses for prompt injection and jailbreak attempts, and records or blocks what it finds.",
+    descriptionKey: "guardrails.gardenCatalog.partner.saltSecurity.description",
+    category: "partner",
+    logo: guardrailLogoMap["Salt Security"],
+    tags: ["Security", "Prompt Injection", "Jailbreak"],
+    providerKey: "SaltSecurity",
+  },
 ];
 
 export const ALL_CARDS = [...LITELLM_CONTENT_FILTER_CARDS, ...DECISION_MODEL_CARDS, ...PARTNER_GUARDRAIL_CARDS];

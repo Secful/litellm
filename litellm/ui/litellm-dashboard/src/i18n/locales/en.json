@@ -12186,6 +12186,9 @@
         },
         "crowdstrikeAidr": {
           "description": "CrowdStrike AIDR scans prompts and responses for AI security risks and applies the policies configured in CrowdStrike."
+        },
+        "saltSecurity": {
+          "description": "Salt Security AI guardrail. Scans prompts and responses for prompt injection and jailbreak attempts, and records or blocks what it finds."
         }
       },
       "subcategories": {

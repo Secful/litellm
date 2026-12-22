@@ -31,6 +31,7 @@ import promptguardLogo from "../../../../../public/assets/logos/promptguard.svg"
 import qohashLogo from "../../../../../public/assets/logos/qohash.jpg";
 import recoLogo from "../../../../../public/assets/logos/reco.png";
 import repelloAiLogo from "../../../../../public/assets/logos/repelloai.png";
+import saltSecurityLogo from "../../../../../public/assets/logos/salt_security.svg";
 import straikerLogo from "../../../../../public/assets/logos/straiker.svg";
 import wingbackLogo from "../../../../../public/assets/logos/wingback.png";
 import xecguardLogo from "../../../../../public/assets/logos/xecguard.svg";
@@ -339,6 +340,7 @@ export const guardrailLogoMap = {
   CollieAi: collieaiLogo.src,
   Reco: recoLogo.src,
   "CrowdStrike AIDR Guardrail": crowdstrikeLogo.src,
+  "Salt Security": saltSecurityLogo.src,
   "Decision Model": litellmLogo.src,
 } satisfies Record<string, string>;
 

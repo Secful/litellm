@@ -411,4 +411,10 @@ export const GUARDRAIL_PRESETS: Record<string, GuardrailPreset> = {
     mode: ["pre_call", "post_call"],
     defaultOn: false,
   },
+  salt_security: {
+    provider: "SaltSecurity",
+    guardrailNameSuggestion: "Salt Security",
+    mode: ["pre_call", "post_call"],
+    defaultOn: false,
+  },
 };
