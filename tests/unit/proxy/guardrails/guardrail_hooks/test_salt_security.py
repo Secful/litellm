@@ -28,7 +28,6 @@ from litellm.types.utils import GenericGuardrailAPIInputs
 
 ENDPOINT: Final = "https://ai.example/beta/litellm_basic_guardrail_api"
 FAKE_TOKEN: Final = "fake-token-do-not-use-123"
-COMPANY_ID: Final = "c-test"
 
 
 @pytest.fixture(autouse=True)
@@ -43,12 +42,8 @@ def _load_with(
     api_base: str | None = "https://ai.example",
     api_key: str | None = FAKE_TOKEN,
     mode: str | list[str] = "pre_call",
-    company_id: str | None = COMPANY_ID,
 ) -> SaltSecurityGuardrail:
-    company: Final = {} if company_id is None else {"company_id": company_id}
-    params: Final = LitellmParams(
-        guardrail="salt_security", mode=mode, api_base=api_base, api_key=api_key, **company, **extras
-    )
+    params: Final = LitellmParams(guardrail="salt_security", mode=mode, api_base=api_base, api_key=api_key, **extras)
     guardrail: Final = Guardrail(guardrail_name="salt-security", litellm_params=params)
     assert InMemoryGuardrailHandler().initialize_guardrail(guardrail) is not None
     (callback,) = litellm.callbacks
@@ -60,10 +55,9 @@ def _load(
     api_base: str | None = "https://ai.example",
     api_key: str | None = FAKE_TOKEN,
     mode: str | list[str] = "pre_call",
-    company_id: str | None = COMPANY_ID,
     **extras: object,
 ) -> SaltSecurityGuardrail:
-    return _load_with(extras, api_base, api_key, mode, company_id)
+    return _load_with(extras, api_base, api_key, mode)
 
 
 def test_loads_from_config_with_defaults() -> None:
@@ -132,12 +126,6 @@ def test_missing_api_key_fails_at_load(api_key: str | None) -> None:
         _load(api_key=api_key)
 
 
-@pytest.mark.parametrize("company_id", [None, "", "   "])
-def test_missing_company_id_fails_at_load(company_id: str | None) -> None:
-    with pytest.raises(ValueError, match="company_id"):
-        _load(company_id=company_id)
-
-
 @pytest.mark.parametrize("timeout", [0, 0.0, -1])
 def test_non_positive_timeout_fails_at_load(timeout: float) -> None:
     with pytest.raises(ValueError, match="timeout"):
@@ -196,22 +184,22 @@ async def test_sends_token_header(salt_route: respx.MockRouter) -> None:
     await _load().apply_guardrail(cast("GenericGuardrailAPIInputs", {"texts": ["hi"]}), {}, "request")
 
     headers: Final = salt_route.routes[0].calls.last.request.headers
-    assert headers["authorization"] == _basic(COMPANY_ID, FAKE_TOKEN)
+    assert headers["authorization"] == _basic(FAKE_TOKEN)
     assert "x-api-key" not in headers
     assert headers["content-type"] == "application/json"
 
 
-def _basic(company_id: str, token: str) -> str:
-    return "Basic " + base64.b64encode(f"{company_id}:{token}".encode()).decode()
+def _basic(token: str) -> str:
+    return "Basic " + base64.b64encode(f":{token}".encode()).decode()
 
 
 @pytest.mark.parametrize("token", ["abc:def", "a:b:c:", ":lead", "plain"])
-async def test_basic_header_is_company_id_colon_token(salt_route: respx.MockRouter, token: str) -> None:
-    await _load(api_key=token, company_id="acme").apply_guardrail(INPUTS, {}, "request")
+async def test_basic_header_has_an_empty_username_and_the_token(salt_route: respx.MockRouter, token: str) -> None:
+    await _load(api_key=token).apply_guardrail(INPUTS, {}, "request")
 
-    assert salt_route.routes[0].calls.last.request.headers["authorization"] == _basic("acme", token)
+    assert salt_route.routes[0].calls.last.request.headers["authorization"] == _basic(token)
     decoded: Final = base64.b64decode(salt_route.routes[0].calls.last.request.headers["authorization"][6:]).decode()
-    assert decoded.split(":", 1) == ["acme", token]
+    assert decoded.split(":", 1) == ["", token]
 
 
 @pytest.fixture
@@ -233,7 +221,7 @@ def _caller_extra_body(**extra_body: object) -> dict[str, object]:
 def test_token_is_absent_from_repr_and_str() -> None:
     guardrail: Final = _load()
 
-    encoded: Final = base64.b64encode(f"{COMPANY_ID}:{FAKE_TOKEN}".encode()).decode()
+    encoded: Final = base64.b64encode(f":{FAKE_TOKEN}".encode()).decode()
     for rendered in (repr(guardrail), str(guardrail)):
         assert FAKE_TOKEN not in rendered
         assert encoded not in rendered
@@ -247,7 +235,7 @@ async def test_token_header_is_sent_on_every_call(salt_route: respx.MockRouter) 
         await guardrail.apply_guardrail(INPUTS, {}, direction)
         sent.append(salt_route.routes[0].calls.last.request.headers["authorization"])
 
-    assert sent == [_basic(COMPANY_ID, FAKE_TOKEN)] * 2
+    assert sent == [_basic(FAKE_TOKEN)] * 2
     assert salt_route.routes[0].call_count == 2
 
 
@@ -301,7 +289,6 @@ async def test_mode_normalisation(salt_route: respx.MockRouter, value: object, e
 def test_default_mode_is_pre_call() -> None:
     guardrail: Final = SaltSecurityGuardrail(
         api_base="https://ai.example",
-        company_id=COMPANY_ID,
         api_key=FAKE_TOKEN,
         timeout=DEFAULT_TIMEOUT_SECONDS,
         enforcement_mode="monitor",
@@ -585,7 +572,6 @@ async def test_timeout_setting_reaches_the_client() -> None:
 def _build(verify_tls: bool) -> SaltSecurityGuardrail:
     return SaltSecurityGuardrail(
         api_base="https://ai.example",
-        company_id=COMPANY_ID,
         api_key=FAKE_TOKEN,
         timeout=2.0,
         enforcement_mode="monitor",
@@ -634,5 +620,6 @@ async def test_provider_specific_params_expose_salt_security_to_the_ui() -> None
     salt: Final = params["salt_security"]
 
     assert salt["ui_friendly_name"] == "Salt Security"
-    for field in ("company_id", "api_key", "api_base"):
+    assert "company_id" not in salt
+    for field in ("api_key", "api_base"):
         assert cast("Mapping[str, object]", salt[field])["required"] is True

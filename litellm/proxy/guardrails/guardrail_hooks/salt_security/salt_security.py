@@ -42,8 +42,8 @@ def normalise_mode(value: object) -> Literal["monitor", "block"]:
     return "monitor"
 
 
-def basic_authorization(company_id: str, token: str) -> str:
-    return "Basic " + base64.b64encode(f"{company_id}:{token}".encode()).decode()
+def basic_authorization(token: str) -> str:
+    return "Basic " + base64.b64encode(f":{token}".encode()).decode()
 
 
 def request_payload(
@@ -66,7 +66,6 @@ class SaltSecurityGuardrail(CustomGuardrail):
     def __init__(
         self,
         api_base: str,
-        company_id: str,
         api_key: str,
         timeout: float,
         enforcement_mode: object,
@@ -76,7 +75,7 @@ class SaltSecurityGuardrail(CustomGuardrail):
     ) -> None:
         self.endpoint_url: Final = api_base.rstrip("/") + ENDPOINT_PATH
         self._headers: Final = MappingProxyType(
-            {"content-type": "application/json", "authorization": basic_authorization(company_id, api_key)}
+            {"content-type": "application/json", "authorization": basic_authorization(api_key)}
         )
         self.enforcement_mode: Final = normalise_mode(enforcement_mode)
         self.verify_tls: Final = verify_tls
