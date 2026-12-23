@@ -73,7 +73,7 @@ describe("CrowdStrike AIDR preset", () => {
 });
 
 describe("Salt Security preset", () => {
-  it("opens the form on the registered salt_security provider, checking prompts and responses", () => {
+  it("opens the form on the registered salt_security provider, checking prompts only", () => {
     const providerId = "salt_security";
     const displayName = "Salt Security";
     const providerParams = { [providerId]: { ui_friendly_name: displayName } };
@@ -85,7 +85,7 @@ describe("Salt Security preset", () => {
     expect(card?.providerKey).toBe(preset.provider);
     expect(guardrail_provider_map[preset.provider]).toBe(providerId);
     expect(preset.guardrailNameSuggestion).toBe(displayName);
-    expect(preset.mode).toEqual(["pre_call", "post_call"]);
+    expect(preset.mode).toBe("pre_call");
     expect(preset.defaultOn).toBe(false);
     expect(getGuardrailLogoAndName(providerId)).toEqual({ displayName, logo: card?.logo });
   });
