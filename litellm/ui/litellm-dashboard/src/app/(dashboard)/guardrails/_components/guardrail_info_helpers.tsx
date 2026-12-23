@@ -42,6 +42,7 @@ export enum GuardrailProviders {
   PresidioPII = "Presidio PII",
   Bedrock = "Bedrock Guardrail",
   Lakera = "Lakera",
+  SaltSecurity = "Salt Security",
 }
 
 // Dynamic guardrail providers object - populated from API response
@@ -94,6 +95,7 @@ export const guardrail_provider_map: Record<string, string> = {
   Deepkeep: "deepkeep",
   QostodianNexus: "qostodian_nexus",
   Repelloai: "repelloai",
+  SaltSecurity: "salt_security",
   Alice: "alice",
   "LLM Shield Proxy": "llm_shield_proxy",
   Conduct: "conduct",

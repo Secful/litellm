@@ -43,7 +43,7 @@ class SaltSecurityGuardrailConfigModel(GuardrailConfigModel[SaltSecurityGuardrai
     )
     api_base: str = Field(
         min_length=1,
-        description="Salt Security ai-front base URL. Requests go to <api_base>/beta/litellm_basic_guardrail_api.",
+        description="Base URL of the Salt Security guardrail endpoint. Requests go to <api_base>/beta/litellm_basic_guardrail_api.",
     )
 
     @staticmethod
