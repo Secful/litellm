@@ -50,6 +50,7 @@ const EXPECTED_PARTNER_LOGO_FILES: Record<string, string> = {
   collieai: "collieai.svg",
   reco: "reco.png",
   crowdstrike_aidr: "crowdstrike.png",
+  salt_security: "salt_security.svg",
 };
 
 describe("CrowdStrike AIDR preset", () => {
@@ -66,6 +67,25 @@ describe("CrowdStrike AIDR preset", () => {
     expect(guardrail_provider_map[preset.provider]).toBe(providerId);
     expect(preset.guardrailNameSuggestion).toBe(displayName);
     expect(preset.mode).toEqual(["pre_call", "post_call"]);
+    expect(preset.defaultOn).toBe(false);
+    expect(getGuardrailLogoAndName(providerId)).toEqual({ displayName, logo: card?.logo });
+  });
+});
+
+describe("Salt Security preset", () => {
+  it("opens the form on the registered salt_security provider, checking prompts only", () => {
+    const providerId = "salt_security";
+    const displayName = "Salt Security";
+    const providerParams = { [providerId]: { ui_friendly_name: displayName } };
+    populateGuardrailProviders(providerParams);
+    populateGuardrailProviderMap(providerParams);
+    const card = PARTNER_GUARDRAIL_CARDS.find(({ id }) => id === providerId);
+    const preset = GUARDRAIL_PRESETS[providerId];
+
+    expect(card?.providerKey).toBe(preset.provider);
+    expect(guardrail_provider_map[preset.provider]).toBe(providerId);
+    expect(preset.guardrailNameSuggestion).toBe(displayName);
+    expect(preset.mode).toBe("pre_call");
     expect(preset.defaultOn).toBe(false);
     expect(getGuardrailLogoAndName(providerId)).toEqual({ displayName, logo: card?.logo });
   });
