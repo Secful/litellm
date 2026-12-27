@@ -45,6 +45,7 @@ describe("guardrail_info_helpers", () => {
       "LitellmContentFilter",
       "ToolPermission",
       "BlockCodeExecution",
+      "SaltSecurity",
     ]);
     Object.keys(guardrail_provider_map).forEach((key) => {
       if (!staticKeys.has(key)) delete guardrail_provider_map[key];
@@ -171,6 +172,13 @@ describe("guardrail_info_helpers", () => {
 
       expect(result.displayName).toBe("Presidio PII");
       expect(result.logo).toContain("microsoft_azure.svg");
+    });
+
+    it("should resolve the Salt Security logo and display name before the provider list loads", () => {
+      const result = getGuardrailLogoAndName("salt_security");
+
+      expect(result.displayName).toBe("Salt Security");
+      expect(result.logo).toContain("salt_security.svg");
     });
 
     it("should return the raw value as displayName when provider is unknown", () => {

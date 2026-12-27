@@ -32,6 +32,7 @@ import qohashLogo from "../../../../../public/assets/logos/qohash.jpg";
 import realmlabsLogo from "../../../../../public/assets/logos/realmlabs.svg";
 import recoLogo from "../../../../../public/assets/logos/reco.png";
 import repelloAiLogo from "../../../../../public/assets/logos/repelloai.png";
+import saltSecurityLogo from "../../../../../public/assets/logos/salt_security.svg";
 import straikerLogo from "../../../../../public/assets/logos/straiker.svg";
 import wingbackLogo from "../../../../../public/assets/logos/wingback.png";
 import xecguardLogo from "../../../../../public/assets/logos/xecguard.svg";
@@ -42,6 +43,7 @@ export enum GuardrailProviders {
   PresidioPII = "Presidio PII",
   Bedrock = "Bedrock Guardrail",
   Lakera = "Lakera",
+  SaltSecurity = "Salt Security",
 }
 
 // Dynamic guardrail providers object - populated from API response
@@ -94,6 +96,7 @@ export const guardrail_provider_map: Record<string, string> = {
   Deepkeep: "deepkeep",
   QostodianNexus: "qostodian_nexus",
   Repelloai: "repelloai",
+  SaltSecurity: "salt_security",
   Alice: "alice",
   "LLM Shield Proxy": "llm_shield_proxy",
   Conduct: "conduct",
@@ -341,6 +344,7 @@ export const guardrailLogoMap = {
   Reco: recoLogo.src,
   "CrowdStrike AIDR Guardrail": crowdstrikeLogo.src,
   "Realm Labs": realmlabsLogo.src,
+  "Salt Security": saltSecurityLogo.src,
   "Decision Model": litellmLogo.src,
 } satisfies Record<string, string>;
 

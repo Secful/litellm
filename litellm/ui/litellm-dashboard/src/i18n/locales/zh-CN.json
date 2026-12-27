@@ -12585,6 +12585,9 @@
         },
         "realmlabs": {
           "description": "RealmGuard 按您的 Realm Labs 策略检查每条提示词和回复，并拦截或脱敏不允许的内容。"
+        },
+        "saltSecurity": {
+          "description": "Salt Security AI 护栏。扫描提示词和响应中的提示词注入与越狱攻击，并按配置记录或拦截。"
         }
       },
       "subcategories": {

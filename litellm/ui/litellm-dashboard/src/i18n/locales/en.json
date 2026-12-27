@@ -12890,6 +12890,9 @@
         },
         "realmlabs": {
           "description": "RealmGuard checks every prompt and reply against your Realm Labs policies, and blocks or redacts what they don't allow."
+        },
+        "saltSecurity": {
+          "description": "Salt Security AI guardrail. Scans prompts and responses for prompt injection and jailbreak attempts, and records or blocks what it finds."
         }
       },
       "subcategories": {

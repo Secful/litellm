@@ -159,6 +159,7 @@ PROVIDERS: Final = (
         id="realmlabs",
     ),
     pytest.param("singulr", "singulr", {}, "pre_call", False, id="singulr"),
+    pytest.param("salt-security", "salt_security", {}, "pre_call", False, id="salt-security"),
     pytest.param("headroom", "headroom", {}, "pre_call", True, id="headroom"),
     pytest.param("onyx", "onyx", {}, "post_call", False, id="onyx"),
     pytest.param("panw", "panw_prisma_airs", {}, "pre_call", False, id="panw-prisma-airs"),
